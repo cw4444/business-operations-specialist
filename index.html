@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpsHub Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5v-11Z"></path>
+              <path d="M8.5 8h7M8.5 12h7M8.5 16H13"></path>
+            </svg>
+          </div>
+          <div>
+            <strong>OpsHub</strong>
+            <span>Automation demo</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-section="overview" type="button">
+            <span class="icon" data-icon="dashboard"></span>
+            Overview
+          </button>
+          <button class="nav-item" data-section="people" type="button">
+            <span class="icon" data-icon="people"></span>
+            People
+          </button>
+          <button class="nav-item" data-section="stakeholders" type="button">
+            <span class="icon" data-icon="network"></span>
+            Stakeholders
+          </button>
+          <button class="nav-item" data-section="workstreams" type="button">
+            <span class="icon" data-icon="kanban"></span>
+            Workstreams
+          </button>
+          <button class="nav-item" data-section="events" type="button">
+            <span class="icon" data-icon="calendar"></span>
+            Events
+          </button>
+          <button class="nav-item" data-section="expenses" type="button">
+            <span class="icon" data-icon="receipt"></span>
+            Expenses
+          </button>
+        </nav>
+        <div class="secure-note">
+          <span class="icon" data-icon="lock"></span>
+          Payroll and HR tasks are marked restricted in this demo.
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Business Operations Specialist</p>
+            <h1 id="page-title">Operations command center</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="digest-button" type="button" aria-label="Generate weekly digest" title="Generate weekly digest">
+              <span class="icon" data-icon="spark"></span>
+            </button>
+            <button class="primary-button" id="new-task-button" type="button">
+              <span class="icon" data-icon="plus"></span>
+              New task
+            </button>
+          </div>
+        </header>
+
+        <section class="digest-panel" id="digest-panel" hidden>
+          <div>
+            <p class="eyebrow">Auto-generated weekly digest</p>
+            <h2>Priority nudges for Monday</h2>
+          </div>
+          <button class="icon-button close-digest" type="button" aria-label="Close digest" title="Close digest">
+            <span class="icon" data-icon="x"></span>
+          </button>
+          <ul id="digest-list"></ul>
+        </section>
+
+        <section class="section active" id="overview" aria-labelledby="overview-title">
+          <div class="summary-grid">
+            <article class="metric-card urgent">
+              <span class="metric-icon icon" data-icon="alert"></span>
+              <div>
+                <p>Overdue actions</p>
+                <strong id="metric-overdue">0</strong>
+              </div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon icon" data-icon="clock"></span>
+              <div>
+                <p>Due this week</p>
+                <strong id="metric-week">0</strong>
+              </div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon icon" data-icon="people"></span>
+              <div>
+                <p>Active stakeholders</p>
+                <strong id="metric-stakeholders">0</strong>
+              </div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon icon" data-icon="shield"></span>
+              <div>
+                <p>Restricted HR items</p>
+                <strong id="metric-restricted">0</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Central tracker</p>
+                  <h2 id="overview-title">Today’s operational queue</h2>
+                </div>
+                <select id="owner-filter" aria-label="Filter by owner">
+                  <option value="all">All owners</option>
+                </select>
+              </div>
+              <div class="task-list" id="task-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Automation</p>
+                  <h2>Suggested workflows</h2>
+                </div>
+              </div>
+              <div class="workflow-list">
+                <button class="workflow-item" data-template="onboarding" type="button">
+                  <span class="icon" data-icon="user-plus"></span>
+                  <span>
+                    <strong>Create onboarding plan</strong>
+                    <small>Generates tasks from start date</small>
+                  </span>
+                </button>
+                <button class="workflow-item" data-template="payroll" type="button">
+                  <span class="icon" data-icon="shield"></span>
+                  <span>
+                    <strong>Prepare payroll change log</strong>
+                    <small>Collects approvals before export</small>
+                  </span>
+                </button>
+                <button class="workflow-item" data-template="event" type="button">
+                  <span class="icon" data-icon="plane"></span>
+                  <span>
+                    <strong>Plan staff gathering</strong>
+                    <small>Travel, rooms, meals, budget</small>
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="people" aria-labelledby="people-title">
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">HR admin</p>
+                  <h2 id="people-title">Onboarding and offboarding</h2>
+                </div>
+                <button class="small-button" data-template="onboarding" type="button">Generate plan</button>
+              </div>
+              <div id="people-list" class="record-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Payroll liaison</p>
+                  <h2>Monthly change log</h2>
+                </div>
+                <button class="small-button" id="export-payroll" type="button">Export CSV</button>
+              </div>
+              <div id="payroll-list" class="record-list compact"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="stakeholders" aria-labelledby="stakeholders-title">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">External interactions</p>
+                <h2 id="stakeholders-title">Stakeholder relationship map</h2>
+              </div>
+              <input id="stakeholder-search" type="search" placeholder="Search contacts">
+            </div>
+            <div class="stakeholder-grid" id="stakeholder-grid"></div>
+          </section>
+        </section>
+
+        <section class="section" id="workstreams" aria-labelledby="workstreams-title">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">E.ON coordination</p>
+                <h2 id="workstreams-title">Five-workstream monitor</h2>
+              </div>
+              <button class="small-button" id="nudge-overdue" type="button">Nudge overdue</button>
+            </div>
+            <div class="board" id="workstream-board"></div>
+          </section>
+        </section>
+
+        <section class="section" id="events" aria-labelledby="events-title">
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Executive support</p>
+                  <h2 id="events-title">Bi-monthly gathering logistics</h2>
+                </div>
+                <button class="small-button" data-template="event" type="button">Add trip checklist</button>
+              </div>
+              <div id="event-checklist" class="checklist"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Budget</p>
+                  <h2>Estimated spend</h2>
+                </div>
+              </div>
+              <div class="budget-bars" id="budget-bars"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="expenses" aria-labelledby="expenses-title">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Executive expenses</p>
+                <h2 id="expenses-title">Receipt extraction queue</h2>
+              </div>
+              <button class="small-button" id="scan-receipt" type="button">Scan receipt</button>
+            </div>
+            <div class="expense-layout">
+              <div class="receipt-preview" aria-label="Receipt preview">
+                <span class="icon" data-icon="receipt"></span>
+                <strong>Hotel Aurora</strong>
+                <small>Detected total: £286.40</small>
+              </div>
+              <div id="expense-list" class="record-list"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="task-dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Quick add</p>
+            <h2>Create operational task</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close" title="Close" type="submit">
+            <span class="icon" data-icon="x"></span>
+          </button>
+        </div>
+        <label>
+          Task title
+          <input id="task-title" required value="Confirm software access for new hire">
+        </label>
+        <label>
+          Owner
+          <select id="task-owner">
+            <option>Alex</option>
+            <option>Priya</option>
+            <option>Sam</option>
+            <option>Morgan</option>
+          </select>
+        </label>
+        <label>
+          Due date
+          <input id="task-due" type="date" value="2026-05-12">
+        </label>
+        <label>
+          Category
+          <select id="task-category">
+            <option>People</option>
+            <option>Stakeholder</option>
+            <option>Workstream</option>
+            <option>Event</option>
+            <option>Expense</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit">Cancel</button>
+          <button class="primary-button" id="save-task" value="default" type="submit">Add task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
